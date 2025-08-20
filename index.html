@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🟡 Golden Song Climax</title>
+    <style>
+        :root {
+            --background: #131313;
+            --text-primary: #FFFFFF;
+            --text-secondary: #E0E0E0;
+            --primary-accent: #00f7f9;
+            --secondary-accent: #93ff90;
+            --input-bg: #2a2a2a;
+            --input-border: #404040;
+            --card-bg: #1e1e1e;
+            --shadow: rgba(0, 247, 249, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px var(--shadow);
+            border: 1px solid var(--input-border);
+            transition: all 0.3s ease;
+        }
+
+        .container:hover {
+            box-shadow: 0 30px 60px var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .input-section {
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .time-inputs {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .time-input {
+            background: var(--input-bg);
+            border: 2px solid var(--input-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .minutes-input {
+            width: 80px;
+            height: 60px;
+        }
+
+        .seconds-input {
+            width: 100px;
+            height: 60px;
+        }
+
+        .time-separator {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-accent);
+        }
+
+        .time-input:focus {
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 20px rgba(0, 247, 249, 0.3);
+            transform: scale(1.05);
+        }
+
+        .time-input:hover {
+            border-color: var(--primary-accent);
+        }
+
+        .results {
+            background: linear-gradient(135deg, rgba(0, 247, 249, 0.05), rgba(147, 255, 144, 0.05));
+            border: 2px solid rgba(0, 247, 249, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .results.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .result-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-accent);
+            margin-bottom: 1rem;
+        }
+
+        .climax-time {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary-accent);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(147, 255, 144, 0.3);
+        }
+
+        .percentage {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .explanation {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-accent);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem;
+                padding: 2rem 1.5rem;
+                border-radius: 16px;
+            }
+
+            .title {
+                font-size: 1.75rem;
+            }
+
+            .time-inputs {
+                gap: 0.75rem;
+            }
+
+            .minutes-input, .seconds-input {
+                height: 55px;
+                min-width: 48px;
+            }
+
+            .minutes-input {
+                width: 75px;
+            }
+
+            .seconds-input {
+                width: 90px;
+            }
+
+            .climax-time {
+                font-size: 2.5rem;
+            }
+
+            .time-separator {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 1rem 0.5rem;
+            }
+
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .title {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .time-input {
+                font-size: 1.25rem;
+            }
+
+            .climax-time {
+                font-size: 2rem;
+            }
+
+            .explanation {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Accessibility improvements */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Touch target improvements */
+        @media (hover: none) {
+            .time-input {
+                min-height: 48px;
+                min-width: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="container">
+            <header class="header">
+                <h1 class="title">Golden Song Climax</h1>
+                <p class="subtitle">Find the perfect moment for your song's peak</p>
+            </header>
+
+            <section class="input-section">
+                <div class="input-group">
+                    <label class="input-label" for="minutes">Song Duration</label>
+                    <div class="time-inputs">
+                        <input 
+                            type="number" 
+                            id="minutes" 
+                            class="time-input minutes-input" 
+                            placeholder="0" 
+                            min="0" 
+                            max="59"
+                            aria-label="Minutes"
+                        >
+                        <span class="time-separator">:</span>
+                        <input 
+                            type="number" 
+                            id="seconds" 
+                            class="time-input seconds-input" 
+                            placeholder="00" 
+                            min="0" 
+                            max="59"
+                            step="1"
+                            aria-label="Seconds"
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <section class="results" id="results">
+                <h2 class="result-title">Optimal Climax Timing</h2>
+                <div class="climax-time" id="climaxTime">0:00</div>
+                <div class="percentage">61.8% through your song</div>
+                <div class="explanation">
+                    This timing follows the golden ratio (φ = 1.618), creating a naturally pleasing proportion that maximizes emotional impact. Place your song's most powerful moment—like a key change, bridge, or emotional peak—at this point for optimal listener engagement.
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Based on the Golden Ratio (φ ≈ 1.618) • Optimized for songwriters</p>
+    </footer>
+
+    <script>
+        const minutesInput = document.getElementById('minutes');
+        const secondsInput = document.getElementById('seconds');
+        const resultsSection = document.getElementById('results');
+        const climaxTimeDisplay = document.getElementById('climaxTime');
+
+        function calculateClimaxTime() {
+            const minutes = parseInt(minutesInput.value) || 0;
+            const seconds = parseInt(secondsInput.value) || 0;
+            
+            // Convert total time to seconds
+            const totalSeconds = (minutes * 60) + seconds;
+            
+            if (totalSeconds === 0) {
+                resultsSection.classList.remove('show');
+                return;
+            }
+            
+            // Calculate 61.8% of total time (golden ratio point)
+            const climaxSeconds = Math.round(totalSeconds * 0.618);
+            
+            // Convert back to minutes and seconds
+            const climaxMinutes = Math.floor(climaxSeconds / 60);
+            const remainingSeconds = climaxSeconds % 60;
+            
+            // Format display
+            const formattedTime = `${climaxMinutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+            climaxTimeDisplay.textContent = formattedTime;
+            
+            // Show results with animation
+            resultsSection.classList.add('show');
+        }
+
+        function validateInput(input, max) {
+            let value = parseInt(input.value);
+            if (isNaN(value) || value < 0) {
+                input.value = '';
+                return;
+            }
+            if (value > max) {
+                input.value = max;
+            }
+        }
+
+        function formatSecondsInput() {
+            if (secondsInput.value && secondsInput.value.length === 1) {
+                secondsInput.value = '0' + secondsInput.value;
+            }
+        }
+
+        // Real-time calculation on input
+        minutesInput.addEventListener('input', function() {
+            validateInput(this, 59);
+            calculateClimaxTime();
+        });
+
+        secondsInput.addEventListener('input', function() {
+            validateInput(this, 59);
+            calculateClimaxTime();
+        });
+
+        // Format seconds on blur
+        secondsInput.addEventListener('blur', formatSecondsInput);
+
+        // Handle keyboard navigation
+        minutesInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === 'Tab') {
+                secondsInput.focus();
+            }
+        });
+
+        secondsInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                this.blur();
+            }
+        });
+
+        // Auto-advance from minutes to seconds when typing
+        minutesInput.addEventListener('input', function() {
+            if (this.value.length >= 2) {
+                secondsInput.focus();
+            }
+        });
+
+        // Initialize
+        calculateClimaxTime();
+    </script>
+</body>
+</html>
